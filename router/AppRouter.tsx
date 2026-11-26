@@ -16,6 +16,7 @@ import {
 import { LoadingState, AppLayout } from '@/app/components';
 import RegisterPage from '@/app/pages/auth/register/register.page';
 import LoginPage from '@/app/pages/auth/login/login.page';
+import { ROUTE_PATHS } from './route-paths';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -29,15 +30,21 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
           {/* Guest-only routes */}
           <Route element={<GuestGuard />}>
             <Route element={<AppLayout sideBarOpen={false} />}>
-              <Route path="login" element={<LoginPage />} />
-              <Route path="register" element={<RegisterPage />} />
+              <Route path={ROUTE_PATHS.auth.login} element={<LoginPage />} />
+              <Route
+                path={ROUTE_PATHS.auth.register}
+                element={<RegisterPage />}
+              />
             </Route>
           </Route>
 
           {/* Protected routes */}
           <Route element={<AuthGuard />}>
             <Route element={<AppLayout />}>
-              <Route path="/" element={<main>Apulse</main>} />
+              <Route
+                path={ROUTE_PATHS.dashboard}
+                element={<main>Apulse</main>}
+              />
 
               {/*
             Add protected routes here:
@@ -80,7 +87,13 @@ function AuthGuard() {
   }
 
   if (status === 'unauthenticated') {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return (
+      <Navigate
+        to={ROUTE_PATHS.auth.login}
+        state={{ from: location }}
+        replace
+      />
+    );
   }
 
   return <Outlet />;
