@@ -7,7 +7,9 @@ This directory contains reusable UI and layout components used throughout the Ap
 ```text
 components/
 ├── ui/
-│   └── loadingState.tsx
+│   ├── loadingState.tsx
+│   ├── avatarProfile.tsx
+│   └── role-chip.tsx
 ├── layouts/
 │   ├── navbar/
 │   ├── sidebar/
@@ -25,11 +27,15 @@ components/
 | Component        | Description                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | `LoadingState`   | Displays a top-level loading indicator using MUI `LinearProgress`.                                         |
+| `AvatarProfile`  | Displays a user's profile image from MinIO with an initials fallback.                                      |
+| `RoleChip`       | Displays a user's role with a corresponding icon and label.                                                |
 | `Navbar`         | Displays application branding, theme switching, profile actions, settings, and authentication actions.     |
 | `Sidebar`        | Provides application navigation, collapsible behavior, responsive drawer support, and workspace selection. |
 | `Breadcrumb`     | Displays the current navigation hierarchy and allows navigation to parent routes.                          |
 | `AppLayout`      | Combines the Sidebar, Navbar, Breadcrumb, and page content into the application layout.                    |
 | `BreadcrumbItem` | Renders an individual breadcrumb item with navigation and current-page styling.                            |
+
+                          |
 
 ## Breadcrumb Navigation
 
@@ -112,3 +118,27 @@ import { Breadcrumb, LoadingState } from '@/app/components';
 - Export shared components through the root `index.ts`.
 - Separate UI rendering from route-resolution logic.
 - Add components when a repeated UI pattern needs to be shared.
+
+### AvatarProfile
+
+A reusable avatar component that retrieves profile images from MinIO and displays user initials as a fallback when no image is available.
+
+**Usage:**
+
+```tsx
+import { AvatarProfile } from '@/app/components';
+
+<AvatarProfile name={user.name} imageKey={user.avatar} size={48} />;
+```
+
+### RoleChip
+
+A reusable MUI Chip component that displays a user's role with its corresponding icon and human-readable label.
+
+**Usage:**
+
+```tsx
+import { RoleChip } from '@/app/components';
+
+<RoleChip roleCode={user.roleCode} sx={{ mt: 1 }} />;
+```
