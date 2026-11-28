@@ -36,4 +36,58 @@ export const componentStyles = {
       color: 'text.disabled',
     },
   },
+  profilePage: {
+    width: '100%',
+    maxWidth: 1000,
+    mx: 'auto',
+    pb: 4,
+  },
+  profileCard: {
+    border: 1,
+    borderColor: 'divider',
+    borderRadius: 3,
+    bgcolor: 'background.paper',
+  },
+  profileSectionHeader: {
+    px: { xs: 2.5, sm: 3 },
+    py: 2,
+    bgcolor: 'action.hover',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 1.25,
+  },
+  profileCardContent: {
+    p: { xs: 2.5, sm: 3 },
+  },
+  profileIdentityContent: {
+    p: { xs: 2.5, sm: 3 },
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 1.5,
+    textAlign: 'center',
+  },
+  profileDetailsGrid: {
+    display: 'grid',
+    gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
+    columnGap: 3,
+    rowGap: 2.5,
+  },
+  profileDetail: {
+    display: 'flex',
+    flexDirection: 'column',
+    minWidth: 0,
+    gap: 0.5,
+  },
+  profileDetailLabel: {
+    color: 'text.secondary',
+    fontSize: 12,
+    fontWeight: 500,
+  },
+  profileDetailValue: {
+    color: 'text.primary',
+    fontSize: 14,
+    fontWeight: 500,
+    overflowWrap: 'anywhere',
+  },
 } as const;

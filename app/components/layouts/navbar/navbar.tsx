@@ -15,7 +15,6 @@ import { ThemeSwitcher } from '@/app/hooks/theme-switcher';
 import { AuthenticatedUser } from '@/types';
 import { componentStyles } from '@/app/styles/components';
 import { useNavigate } from 'react-router-dom';
-import { useLogout } from '@/app/hooks/useLogout';
 import { AvatarProfile } from '../../ui/avatarProfile';
 import { ROUTE_PATHS } from '@/router/route-paths';
 
@@ -31,7 +30,6 @@ export function Navbar({ onSettingsClick, user }: NavbarProps) {
   const navigateProfile = () => navigate(ROUTE_PATHS.profile);
   const navigateLogin = () => navigate(ROUTE_PATHS.auth.login);
 
-  const { mutate: logout, isPending: isLoggingOut } = useLogout();
   return (
     <AppBar
       position="static"
@@ -71,9 +69,6 @@ export function Navbar({ onSettingsClick, user }: NavbarProps) {
                   <AvatarProfile imageKey={user.avatar} name={user.name} />
                 </Button>
               </Tooltip>
-              <Button onClick={() => logout()} disabled={isLoggingOut}>
-                {isLoggingOut ? 'Signing out...' : 'Logout'}
-              </Button>
             </>
           ) : (
             <Button variant="contained" onClick={navigateLogin}>
