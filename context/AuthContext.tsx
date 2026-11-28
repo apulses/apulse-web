@@ -37,7 +37,19 @@ interface AuthProviderProps {
 
 const resolveStoredSession: SessionResolver = async () => {
   if (!getAccessToken()) {
-    return null;
+    try {
+      await authService.refresh();
+    } catch (error) {
+      if (
+        axios.isAxiosError(error) &&
+        [401, 403].includes(error.response?.status ?? 0)
+      ) {
+        setAuthTokens(null);
+        return null;
+      }
+
+      throw error;
+    }
   }
 
   try {
@@ -108,15 +120,6 @@ export function AuthProvider({
     checkSession(request);
   }, [checkSession]);
 
-  useEffect(() => {
-    const request = ++requestId.current;
-    checkSession(request);
-    // Cancel any in-flight request on unmount.
-    return () => {
-      requestId.current += 1;
-    };
-  }, [checkSession]);
-
   const signIn = useCallback((user: AuthenticatedUser) => {
     requestId.current += 1;
     setState({
@@ -135,6 +138,28 @@ export function AuthProvider({
       error: null,
     });
   }, []);
+
+  useEffect(() => {
+    const handleSessionExpired = () => signOut();
+
+    window.addEventListener('apulse:session-expired', handleSessionExpired);
+
+    return () => {
+      window.removeEventListener(
+        'apulse:session-expired',
+        handleSessionExpired,
+      );
+    };
+  }, [signOut]);
+
+  useEffect(() => {
+    const request = ++requestId.current;
+    checkSession(request);
+    // Cancel any in-flight request on unmount.
+    return () => {
+      requestId.current += 1;
+    };
+  }, [checkSession]);
 
   return (
     <AuthContext.Provider
