@@ -28,4 +28,12 @@ export const componentStyles = {
   actionButton: {
     color: 'text.secondary',
   },
+  breadcrumb: {
+    maxWidth: '90%',
+    margin: '0 auto',
+    px: 3,
+    '& .MuiBreadcrumbs-separator': {
+      color: 'text.disabled',
+    },
+  },
 } as const;
