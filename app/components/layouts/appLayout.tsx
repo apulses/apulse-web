@@ -89,9 +89,9 @@ function AppNavbar() {
 
   return (
     <Navbar
-      onSettingsClick={() => navigate(ROUTE_PATHS.settings)}
+      onSettingsClick={() => navigate(ROUTE_PATHS.settings.root)}
       user={user}
-      onProfileClick={() => navigate(ROUTE_PATHS.profile)}
+      onProfileClick={() => navigate(ROUTE_PATHS.settings.profile)}
     />
   );
 }
