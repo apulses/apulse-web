@@ -1,10 +1,14 @@
-import { apiClient } from '@/lib/api-client';
+import { apiClient, setAuthTokens } from '@/lib/api-client';
 import { AuthenticatedUser } from '@/types';
 import type {
   LoginPayload,
   RegisterPayload,
   TokenPair,
 } from '@/types/auth.type';
+
+type AccessTokenResponse = Pick<TokenPair, 'accessToken'>;
+
+let refreshRequest: Promise<AccessTokenResponse> | null = null;
 
 export const authService = {
   async register(payload: RegisterPayload): Promise<TokenPair> {
@@ -18,8 +22,26 @@ export const authService = {
     return data;
   },
 
-  async logout(refreshToken: string): Promise<void> {
-    await apiClient.post('/auth/logout', { refreshToken });
+  async refresh(): Promise<AccessTokenResponse> {
+    const request = (refreshRequest ??= (async () => {
+      const { data } =
+        await apiClient.post<AccessTokenResponse>('/auth/refresh');
+
+      setAuthTokens(data);
+      return data;
+    })());
+
+    try {
+      return await request;
+    } finally {
+      if (refreshRequest === request) {
+        refreshRequest = null;
+      }
+    }
+  },
+
+  async logout(): Promise<void> {
+    await apiClient.post('/auth/logout');
   },
 
   async login(payload: LoginPayload): Promise<TokenPair> {
