@@ -10,6 +10,7 @@ import { Sidebar } from './sidebar/sidebar';
 import type { Workspace } from './sidebar/sidebar.types';
 import { useAuth } from '@/context/AuthContext';
 import { ROUTE_PATHS } from '@/router/route-paths';
+import { Breadcrumb } from './breadcrumb/breadcrumb';
 
 export function AppLayout({ sideBarOpen = true }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -60,6 +61,9 @@ export function AppLayout({ sideBarOpen = true }) {
         }}
       >
         <AppNavbar />
+        <Box>
+          <Breadcrumb />
+        </Box>
 
         <Box
           component="main"
