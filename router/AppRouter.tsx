@@ -18,6 +18,7 @@ import RegisterPage from '@/app/pages/auth/register/register.page';
 import LoginPage from '@/app/pages/auth/login/login.page';
 import { ROUTE_PATHS } from './route-paths';
 import ProfilePage from '@/app/pages/user/profile/profile.page';
+import { SettingsPage } from '@/app/pages/user/settings/settings-page';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -46,7 +47,14 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
                 path={ROUTE_PATHS.dashboard}
                 element={<main>Apulse</main>}
               />
-              <Route path={ROUTE_PATHS.profile} element={<ProfilePage />} />
+              <Route
+                path={ROUTE_PATHS.settings.profile}
+                element={<ProfilePage />}
+              />
+              <Route
+                path={ROUTE_PATHS.settings.root}
+                element={<SettingsPage />}
+              />
 
               {/*
             Add protected routes here:

@@ -18,7 +18,9 @@ const AUTH_ROUTES = {
 
 export const ROUTE_PATHS = {
   dashboard: '/',
-  profile: '/profile',
-  settings: '/settings',
+  settings: {
+    root: '/settings',
+    profile: '/settings/profile',
+  },
   auth: AUTH_ROUTES,
 } as const;
