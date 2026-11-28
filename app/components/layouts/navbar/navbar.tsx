@@ -17,6 +17,7 @@ import { componentStyles } from '@/app/styles/components';
 import { useNavigate } from 'react-router-dom';
 import { useLogout } from '@/app/hooks/useLogout';
 import { AvatarProfile } from '../../ui/avatarProfile';
+import { ROUTE_PATHS } from '@/router/route-paths';
 
 interface NavbarProps {
   onSettingsClick: () => void;
@@ -27,8 +28,8 @@ interface NavbarProps {
 export function Navbar({ onSettingsClick, user }: NavbarProps) {
   const navigate = useNavigate();
 
-  const navigateProfile = () => navigate('/profile');
-  const navigateLogin = () => navigate('/login');
+  const navigateProfile = () => navigate(ROUTE_PATHS.profile);
+  const navigateLogin = () => navigate(ROUTE_PATHS.auth.login);
 
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
   return (

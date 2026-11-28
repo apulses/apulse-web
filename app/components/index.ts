@@ -4,3 +4,4 @@ export * from './layouts/sidebar/sidebar.types';
 export * from './layouts/sidebar/sidebar.constants';
 export { Sidebar } from './layouts/sidebar/sidebar';
 export * from './layouts/appLayout';
+export * from './layouts/breadcrumb/breadcrumb';

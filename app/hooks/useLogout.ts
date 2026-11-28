@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { getAccessToken } from '@/lib/api-client';
 import { authService } from '@/services/auth.service';
+import { ROUTE_PATHS } from '@/router/route-paths';
 
 export function useLogout() {
   const queryClient = useQueryClient();
@@ -23,7 +24,7 @@ export function useLogout() {
     onSettled: () => {
       signOut();
       queryClient.clear();
-      navigate('/login', { replace: true });
+      navigate(ROUTE_PATHS.auth.login, { replace: true });
     },
   });
 }
