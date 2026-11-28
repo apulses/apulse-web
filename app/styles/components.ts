@@ -4,13 +4,13 @@ export const componentStyles = {
     color: 'text.primary',
     borderBottom: 1,
     borderColor: 'divider',
-    maxWidth: '90%',
+    maxWidth: { xs: 'calc(100% - 16px)', sm: '90%' },
     borderRadius: 2,
-    margin: '15px auto',
+    margin: { xs: '8px auto', sm: '15px auto' },
   },
   navbarToolbar: {
-    minHeight: 64,
-    px: { xs: 2, sm: 3 },
+    minHeight: { xs: 56, sm: 64 },
+    px: { xs: 1, sm: 3 },
     display: 'flex',
     justifyContent: 'space-between',
   },
@@ -23,15 +23,15 @@ export const componentStyles = {
   alignCenter: {
     display: 'flex',
     alignItems: 'center',
-    gap: 1,
+    gap: { xs: 0.25, sm: 1 },
   },
   actionButton: {
     color: 'text.secondary',
   },
   breadcrumb: {
-    maxWidth: '90%',
+    maxWidth: { xs: '100%', sm: '90%' },
     margin: '0 auto',
-    px: 3,
+    px: { xs: 1, sm: 3 },
     '& .MuiBreadcrumbs-separator': {
       color: 'text.disabled',
     },
