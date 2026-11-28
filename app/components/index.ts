@@ -6,3 +6,5 @@ export { Sidebar } from './layouts/sidebar/sidebar';
 export * from './layouts/appLayout';
 export * from './layouts/breadcrumb/breadcrumb';
 export * from './ui/role-chip';
+export * from './ui/app-alert/app-alert';
+export * from './ui/app-alert/app-alert.type';

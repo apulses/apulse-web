@@ -9,7 +9,6 @@ import { z } from 'zod';
 import axios from 'axios';
 
 import {
-  Alert,
   Box,
   Button,
   Card,
@@ -28,6 +27,7 @@ import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { authService } from '@/services/auth.service';
 import type { RegisterPayload } from '@/types/auth.type';
 import { useAuth } from '@/context/AuthContext';
+import { useAlert } from '@/app/hooks/useAlert';
 import { setAuthTokens } from '@/lib/api-client';
 
 import { registerSchema } from './register.schema';
@@ -177,6 +177,7 @@ function RegistrationFields({ register, errors }: RegistrationFieldsProps) {
 export default function RegisterPage() {
   const navigate = useNavigate();
   const { retrySessionCheck } = useAuth();
+  const { showAlert } = useAlert();
 
   const {
     register,
@@ -200,6 +201,12 @@ export default function RegisterPage() {
       setAuthTokens(tokens);
       retrySessionCheck();
       navigate('/', { replace: true });
+    },
+    onError: (error) => {
+      showAlert({
+        message: getRegistrationErrorMessage(error),
+        severity: 'error',
+      });
     },
   });
 
@@ -239,13 +246,6 @@ export default function RegisterPage() {
                   Enter your details to create your Apulse account.
                 </Typography>
               </Box>
-
-              {/* API Error */}
-              {registerMutation.isError && (
-                <Alert severity="error">
-                  {getRegistrationErrorMessage(registerMutation.error)}
-                </Alert>
-              )}
 
               {/* Registration Form */}
               <Box

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import {
-  Alert,
   Box,
   Button,
   IconButton,
@@ -26,6 +25,7 @@ import { authService } from '@/services/auth.service';
 import { queryClient } from '@/lib/query-client';
 import type { LoginPayload } from '@/types/auth.type';
 import { useAuth } from '@/context/AuthContext';
+import { useAlert } from '@/app/hooks/useAlert';
 import { componentStyles } from '@/app/styles/components';
 
 const loginSchema = z.object({
@@ -42,6 +42,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   const { signIn } = useAuth();
+  const { showAlert } = useAlert();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -81,18 +82,17 @@ export default function LoginPage() {
 
       navigate(destination, { replace: true });
     },
+    onError: (error) => {
+      showAlert({
+        message: getLoginErrorMessage(error),
+        severity: 'error',
+      });
+    },
   });
 
   const onSubmit = (values: LoginFormValues) => {
     loginMutation.mutate(values);
   };
-
-  const errorMessage = axios.isAxiosError(loginMutation.error)
-    ? (loginMutation.error.response?.data?.message ??
-      'Unable to sign in. Please check your credentials.')
-    : loginMutation.error instanceof Error
-      ? loginMutation.error.message
-      : 'Unable to sign in. Please try again.';
 
   return (
     <Box
@@ -127,10 +127,6 @@ export default function LoginPage() {
               Sign in to your Apulse account to continue.
             </Typography>
           </Box>
-
-          {loginMutation.isError && (
-            <Alert severity="error">{errorMessage}</Alert>
-          )}
 
           <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <Stack spacing={2.5}>
@@ -206,4 +202,26 @@ export default function LoginPage() {
       </Paper>
     </Box>
   );
+}
+
+function getLoginErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error)) {
+    const message = error.response?.data?.message;
+
+    if (Array.isArray(message)) {
+      return message.join(', ');
+    }
+
+    if (typeof message === 'string') {
+      return message;
+    }
+
+    return 'Unable to sign in. Please check your credentials.';
+  }
+
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return 'Unable to sign in. Please try again.';
 }
