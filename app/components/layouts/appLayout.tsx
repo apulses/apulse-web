@@ -14,7 +14,6 @@ import { Breadcrumb } from './breadcrumb/breadcrumb';
 
 export function AppLayout({ sideBarOpen = true }) {
   const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   // Populate these from the authenticated user's accessible workspaces.
   const [workspaces] = useState<Workspace[]>([]);
@@ -33,7 +32,7 @@ export function AppLayout({ sideBarOpen = true }) {
       sx={{
         display: 'flex',
         width: '100%',
-        height: '100vh',
+        height: '100dvh',
         overflow: 'hidden',
         bgcolor: 'background.default',
       }}
@@ -42,8 +41,6 @@ export function AppLayout({ sideBarOpen = true }) {
         <Sidebar
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((prev) => !prev)}
-          mobileOpen={mobileOpen}
-          onMobileClose={() => setMobileOpen(false)}
           workspaces={workspaces}
           selectedWorkspaceId={selectedWorkspaceId}
           onWorkspaceChange={handleWorkspaceChange}
@@ -71,7 +68,8 @@ export function AppLayout({ sideBarOpen = true }) {
             flex: 1,
             minHeight: 0,
             overflow: 'auto',
-            p: 3,
+            p: { xs: 1, sm: 2, md: 3 },
+            overflowX: 'hidden',
           }}
         >
           <Outlet />

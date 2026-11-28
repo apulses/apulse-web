@@ -7,7 +7,7 @@ import { componentStyles } from '@/app/styles/components';
 
 interface SidebarHeaderProps {
   collapsed: boolean;
-  onToggleCollapse: () => void;
+  onToggleCollapse?: () => void;
 }
 
 export function SidebarHeader({
@@ -49,15 +49,17 @@ export function SidebarHeader({
         </Box>
       )}
 
-      <Tooltip title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-        <IconButton
-          size="small"
-          onClick={onToggleCollapse}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          <ViewSidebarOutlined sx={componentStyles.actionButton} />
-        </IconButton>
-      </Tooltip>
+      {onToggleCollapse && (
+        <Tooltip title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+          <IconButton
+            size="small"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            <ViewSidebarOutlined sx={componentStyles.actionButton} />
+          </IconButton>
+        </Tooltip>
+      )}
     </Box>
   );
 }
