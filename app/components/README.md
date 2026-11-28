@@ -7,6 +7,9 @@ This directory contains reusable UI and layout components used throughout the Ap
 ```text
 components/
 ├── ui/
+│   ├── app-alert/
+│   │   ├── app-alert.tsx
+│   │   └── app-alert.type.ts
 │   ├── loadingState.tsx
 │   ├── avatarProfile.tsx
 │   └── role-chip.tsx
@@ -27,6 +30,7 @@ components/
 | Component        | Description                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | `LoadingState`   | Displays a top-level loading indicator using MUI `LinearProgress`.                                         |
+| `AppAlert`       | Displays app-wide alerts in a responsive MUI Snackbar.                                                     |
 | `AvatarProfile`  | Displays a user's profile image from MinIO with an initials fallback.                                      |
 | `RoleChip`       | Displays a user's role with a corresponding icon and label.                                                |
 | `Navbar`         | Displays application branding, theme switching, profile actions, settings, and authentication actions.     |
@@ -142,3 +146,28 @@ import { RoleChip } from '@/app/components';
 
 <RoleChip roleCode={user.roleCode} sx={{ mt: 1 }} />;
 ```
+
+### AppAlert
+
+`AppAlert` renders alerts from the global `AlertProvider` in a responsive Snackbar. The provider and alert renderer are mounted by the application provider tree. Use `useAlert` from a client component to display an alert:
+
+```tsx
+import { useAlert } from '@/app/hooks/useAlert';
+
+function SaveButton() {
+  const { showAlert } = useAlert();
+
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        showAlert({ message: 'Changes saved.', severity: 'success' })
+      }
+    >
+      Save
+    </button>
+  );
+}
+```
+
+`AlertOptions` supports a `message`, an optional `severity` (`success`, `error`, `warning`, or `info`), and an optional `duration` in milliseconds.
