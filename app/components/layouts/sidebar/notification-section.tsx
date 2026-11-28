@@ -24,9 +24,13 @@ const NOTIFICATIONS_PATH = '/setting/profile/notification';
 
 interface NotificationSectionProps {
   collapsed: boolean;
+  onNavigate?: () => void;
 }
 
-export function NotificationSection({ collapsed }: NotificationSectionProps) {
+export function NotificationSection({
+  collapsed,
+  onNavigate,
+}: NotificationSectionProps) {
   const navigate = useNavigate();
   const [notificationAnchor, setNotificationAnchor] =
     useState<HTMLElement | null>(null);
@@ -60,6 +64,7 @@ export function NotificationSection({ collapsed }: NotificationSectionProps) {
   const handleViewAll = () => {
     handleClose();
     navigate(NOTIFICATIONS_PATH);
+    onNavigate?.();
   };
 
   return (

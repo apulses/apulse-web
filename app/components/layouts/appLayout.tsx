@@ -14,6 +14,7 @@ import { Breadcrumb } from './breadcrumb/breadcrumb';
 
 export function AppLayout({ sideBarOpen = true }) {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   // Populate these from the authenticated user's accessible workspaces.
   const [workspaces] = useState<Workspace[]>([]);
@@ -41,6 +42,9 @@ export function AppLayout({ sideBarOpen = true }) {
         <Sidebar
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((prev) => !prev)}
+          mobileOpen={mobileOpen}
+          onMobileOpen={() => setMobileOpen(true)}
+          onMobileClose={() => setMobileOpen(false)}
           workspaces={workspaces}
           selectedWorkspaceId={selectedWorkspaceId}
           onWorkspaceChange={handleWorkspaceChange}
