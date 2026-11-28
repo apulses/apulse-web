@@ -9,6 +9,7 @@ import { Sidebar } from './sidebar/sidebar';
 
 import type { Workspace } from './sidebar/sidebar.types';
 import { useAuth } from '@/context/AuthContext';
+import { ROUTE_PATHS } from '@/router/route-paths';
 
 export function AppLayout({ sideBarOpen = true }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -82,9 +83,9 @@ function AppNavbar() {
 
   return (
     <Navbar
-      onSettingsClick={() => navigate('/settings')}
+      onSettingsClick={() => navigate(ROUTE_PATHS.settings)}
       user={user}
-      onProfileClick={() => navigate('/profile')}
+      onProfileClick={() => navigate(ROUTE_PATHS.profile)}
     />
   );
 }
