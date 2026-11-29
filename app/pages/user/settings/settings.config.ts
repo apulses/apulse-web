@@ -14,6 +14,6 @@ export const SETTINGS_OPTIONS: SettingOption[] = [
     title: 'Personal Details',
     description: 'Manage your personal information and profile details.',
     icon: PersonOutlined,
-    path: ROUTE_PATHS.settings.profile,
+    path: ROUTE_PATHS.settings.profile.root,
   },
 ];

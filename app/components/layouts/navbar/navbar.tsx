@@ -27,7 +27,7 @@ interface NavbarProps {
 export function Navbar({ onSettingsClick, user }: NavbarProps) {
   const navigate = useNavigate();
 
-  const navigateProfile = () => navigate(ROUTE_PATHS.settings.profile);
+  const navigateProfile = () => navigate(ROUTE_PATHS.settings.profile.root);
   const navigateLogin = () => navigate(ROUTE_PATHS.auth.login);
 
   return (

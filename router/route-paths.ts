@@ -20,7 +20,10 @@ export const ROUTE_PATHS = {
   dashboard: '/',
   settings: {
     root: '/settings',
-    profile: '/settings/profile',
+    profile: {
+      root: '/settings/profile',
+      edit: '/settings/profile/edit',
+    },
   },
   auth: AUTH_ROUTES,
 } as const;
