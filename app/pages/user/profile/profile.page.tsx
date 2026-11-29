@@ -12,6 +12,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  IconButton,
   Stack,
   Typography,
 } from '@mui/material';
@@ -24,12 +25,16 @@ import { useLogout } from '@/app/hooks/useLogout';
 import { PersonalDetailsSection } from './components/personal-details-section/personal-details-section';
 import { useDate } from '@/app/hooks/use-date';
 import { RoleChip } from '@/app/components';
+import { useNavigate } from 'react-router-dom';
+import { ROUTE_PATHS } from '@/router/route-paths';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 
 export default function ProfilePage() {
   const { user } = useAuth();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const { formatDate } = useDate();
+  const navigate = useNavigate();
 
   if (!user) {
     return (
@@ -50,27 +55,44 @@ export default function ProfilePage() {
             Manage your personal information and account details.
           </Typography>
         </Box>
-
         <Card elevation={0} sx={componentStyles.profileCard}>
-          <CardContent sx={componentStyles.profileIdentityContent}>
+          <CardContent
+            sx={{
+              ...componentStyles.profileIdentityContent,
+              position: 'relative',
+            }}
+          >
+            <IconButton
+              aria-label="Edit profile"
+              onClick={() => navigate(ROUTE_PATHS.settings.profile.edit)}
+              sx={{
+                position: 'absolute',
+                top: 12,
+                right: 12,
+              }}
+            >
+              <EditOutlinedIcon />
+            </IconButton>
+
             <AvatarProfile name={user.name} imageKey={user.avatar} size={80} />
+
             <Stack spacing={0.5} sx={{ alignItems: 'center', minWidth: 0 }}>
               <Typography variant="h5" sx={{ fontWeight: 700 }}>
                 {user.name}
               </Typography>
+
               <Typography
                 color="text.secondary"
                 sx={{ overflowWrap: 'anywhere', textAlign: 'center' }}
               >
                 {user.email}
               </Typography>
+
               <RoleChip roleCode={user.roleCode} sx={{ mt: 1 }} />
             </Stack>
           </CardContent>
         </Card>
-
         <PersonalDetailsSection user={user} />
-
         <Card elevation={0} sx={componentStyles.profileCard}>
           <Box sx={componentStyles.profileSectionHeader}>
             <BadgeOutlined color="primary" fontSize="small" />

@@ -19,6 +19,7 @@ import LoginPage from '@/app/pages/auth/login/login.page';
 import { ROUTE_PATHS } from './route-paths';
 import ProfilePage from '@/app/pages/user/profile/profile.page';
 import { SettingsPage } from '@/app/pages/user/settings/settings-page';
+import EditProfilePage from '@/app/pages/user/profile/edit/edit.page';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -48,12 +49,16 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
                 element={<main>Apulse</main>}
               />
               <Route
-                path={ROUTE_PATHS.settings.profile}
+                path={ROUTE_PATHS.settings.profile.root}
                 element={<ProfilePage />}
               />
               <Route
                 path={ROUTE_PATHS.settings.root}
                 element={<SettingsPage />}
+              />
+              <Route
+                path={ROUTE_PATHS.settings.profile.edit}
+                element={<EditProfilePage />}
               />
 
               {/*
