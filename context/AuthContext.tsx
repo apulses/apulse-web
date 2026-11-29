@@ -26,6 +26,7 @@ interface AuthState {
 
 interface AuthContextValue extends AuthState {
   signIn: (user: AuthenticatedUser) => void;
+  setUser: (user: AuthenticatedUser) => void;
   signOut: () => void;
   retrySessionCheck: () => void;
 }
@@ -112,16 +113,19 @@ export function AuthProvider({
 
   const retrySessionCheck = useCallback(() => {
     const request = ++requestId.current;
+
     setState({
       status: 'loading',
       user: null,
       error: null,
     });
+
     checkSession(request);
   }, [checkSession]);
 
   const signIn = useCallback((user: AuthenticatedUser) => {
     requestId.current += 1;
+
     setState({
       status: 'authenticated',
       user,
@@ -129,9 +133,21 @@ export function AuthProvider({
     });
   }, []);
 
+  const setUser = useCallback((user: AuthenticatedUser) => {
+    requestId.current += 1;
+
+    setState((previousState) => ({
+      ...previousState,
+      status: 'authenticated',
+      user,
+      error: null,
+    }));
+  }, []);
+
   const signOut = useCallback(() => {
     requestId.current += 1;
     setAuthTokens(null);
+
     setState({
       status: 'unauthenticated',
       user: null,
@@ -155,6 +171,7 @@ export function AuthProvider({
   useEffect(() => {
     const request = ++requestId.current;
     checkSession(request);
+
     // Cancel any in-flight request on unmount.
     return () => {
       requestId.current += 1;
@@ -166,6 +183,7 @@ export function AuthProvider({
       value={{
         ...state,
         signIn,
+        setUser,
         signOut,
         retrySessionCheck,
       }}
@@ -177,8 +195,10 @@ export function AuthProvider({
 
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
+
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
+
   return context;
 }
