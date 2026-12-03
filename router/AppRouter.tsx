@@ -10,6 +10,7 @@ import ProfilePage from '@/app/pages/user/profile/profile.page';
 import { SettingsPage } from '@/app/pages/user/settings/settings-page';
 import EditProfilePage from '@/app/pages/user/profile/edit/edit.page';
 import { AuthGuard, GuestGuard } from './guards/';
+import { AdminRoutes } from '@/app/pages/admin/router/adminRouter';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -32,8 +33,8 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
           </Route>
 
           {/* Protected routes */}
-          <Route element={<AuthGuard />}>
-            <Route element={<AppLayout />}>
+          <Route element={<AppLayout />}>
+            <Route element={<AuthGuard />}>
               <Route
                 path={ROUTE_PATHS.dashboard}
                 element={<main>Apulse</main>}
@@ -59,6 +60,9 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>
+
+            {/* Admin Routes */}
+            {AdminRoutes()}
           </Route>
         </Routes>
       </BrowserRouter>
