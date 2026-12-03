@@ -17,7 +17,8 @@
     "docker:dev": "docker compose up --build",
     "docker:stop": "docker compose stop",
     "docker:down": "docker compose down",
-    "docker:restart": "docker compose restart"
+    "docker:restart": "docker compose restart",
+    "prepare": "husky"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -46,6 +47,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "tailwindcss": "^4",
     "typescript": "^5"
