@@ -12,6 +12,7 @@ import EditProfilePage from '@/app/pages/user/profile/edit/edit.page';
 import { AuthGuard, GuestGuard } from './guards/';
 import { AdminRoutes } from '@/app/pages/admin/router/adminRouter';
 import NotFoundPage from '@/app/pages/global/not-found.page';
+import UnauthorizedPage from '@/app/pages/global/unauthorized.page';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -55,6 +56,12 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
             </Route>
             {/* Admin Routes */}
             {AdminRoutes()}
+
+            {/* global  */}
+            <Route
+              path={ROUTE_PATHS.unauthorized}
+              element={<UnauthorizedPage />}
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

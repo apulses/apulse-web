@@ -31,4 +31,5 @@ export const ROUTE_PATHS = {
   },
   auth: AUTH_ROUTES,
   admin: ADMIN_ROUTES,
+  unauthorized: '/unauthorized',
 } as const;
