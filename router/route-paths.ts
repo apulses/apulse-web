@@ -16,6 +16,10 @@ const AUTH_ROUTES = {
   register: '/register',
 };
 
+const ADMIN_ROUTES = {
+  root: '/admin',
+};
+
 export const ROUTE_PATHS = {
   dashboard: '/',
   settings: {
@@ -26,4 +30,5 @@ export const ROUTE_PATHS = {
     },
   },
   auth: AUTH_ROUTES,
+  admin: ADMIN_ROUTES,
 } as const;
