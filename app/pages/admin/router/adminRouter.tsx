@@ -8,12 +8,7 @@ export function AdminRoutes() {
   return (
     <Route
       element={
-        <RoleGuard
-          allowedRoles={[
-            RoleCode.ADMIN,
-            RoleCode.SUPER_ADMIN,
-          ]}
-        />
+        <RoleGuard allowedRoles={[RoleCode.ADMIN, RoleCode.SUPER_ADMIN]} />
       }
     >
       <Route path={ROUTE_PATHS.admin.root} element={<Admin />}></Route>
