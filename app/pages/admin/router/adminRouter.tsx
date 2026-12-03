@@ -1,0 +1,22 @@
+import { Route } from 'react-router-dom';
+import { RoleCode } from '@/types';
+import { RoleGuard } from '@/router/guards/';
+import { Admin } from '../admin';
+import { ROUTE_PATHS } from '@/router/route-paths';
+
+export function AdminRoutes() {
+  return (
+    <Route
+      element={
+        <RoleGuard
+          allowedRoles={[
+            RoleCode.ADMIN,
+            RoleCode.SUPER_ADMIN,
+          ]}
+        />
+      }
+    >
+      <Route path={ROUTE_PATHS.admin.root} element={<Admin />}></Route>
+    </Route>
+  );
+}
