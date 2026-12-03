@@ -21,7 +21,7 @@ interface RoleGuardProps {
   allowedRoles: RoleCode[];
 }
 
-function RoleGuard({ allowedRoles }: RoleGuardProps) {
+export function RoleGuard({ allowedRoles }: RoleGuardProps) {
   const { user, status } = useAuth();
   const location = useLocation();
 
@@ -39,5 +39,3 @@ function RoleGuard({ allowedRoles }: RoleGuardProps) {
 
   return <Outlet />;
 }
-
-export default RoleGuard;
