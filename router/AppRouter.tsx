@@ -11,6 +11,7 @@ import { SettingsPage } from '@/app/pages/user/settings/settings-page';
 import EditProfilePage from '@/app/pages/user/profile/edit/edit.page';
 import { AuthGuard, GuestGuard } from './guards/';
 import { AdminRoutes } from '@/app/pages/admin/router/adminRouter';
+import NotFoundPage from '@/app/pages/global/not-found.page';
 
 export interface AppRouterProps {
   resolveSession?: SessionResolver;
@@ -51,29 +52,13 @@ export function AppRouter({ resolveSession }: AppRouterProps) {
                 path={ROUTE_PATHS.settings.profile.edit}
                 element={<EditProfilePage />}
               />
-
-              {/*
-            Add protected routes here:
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/users" element={<UsersPage />} />
-          */}
-
-              <Route path="*" element={<NotFoundPage />} />
             </Route>
-
             {/* Admin Routes */}
             {AdminRoutes()}
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
     </AuthProvider>
-  );
-}
-
-function NotFoundPage() {
-  return (
-    <main>
-      <h1>Page not found</h1>
-    </main>
   );
 }
