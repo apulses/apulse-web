@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import Script from 'next/script';
 import { THEME_STORAGE_KEY } from './theme';
-import { Providers } from './providers';
+import { Providers } from './providers/providers';
 import './globals.css';
 
 const themeInitializationScript = `
