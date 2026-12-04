@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { AuthProvider } from '@/context/AuthContext';
 import { queryClient } from '@/lib/query-client';
 import { AlertProvider } from '@/app/providers/AlertProvider';
 import { AppAlert } from '@/app/components';
@@ -20,11 +19,7 @@ interface ProvidersProps {
  * Shared providers are mounted here so both Next.js pages and the client-side
  * router have access to the same query cache, theme, and auth context.
  *
- * AuthProvider is included here for pages that sit outside the React Router
- * tree (e.g. server-rendered Next.js pages). The ClientRouter already wraps
- * its own AuthProvider internally — Providers does NOT add a second one for
- * the router subtree; AuthProvider is idempotent and each instance manages
- * its own independent state.
+ * The client router owns the single AuthProvider for the route tree.
  */
 export function Providers({ children }: ProvidersProps) {
   return (
@@ -32,7 +27,7 @@ export function Providers({ children }: ProvidersProps) {
       <AppThemeProvider>
         <CssBaseline />
         <AlertProvider>
-          <AuthProvider>{children}</AuthProvider>
+          {children}
           <AppAlert />
         </AlertProvider>
       </AppThemeProvider>

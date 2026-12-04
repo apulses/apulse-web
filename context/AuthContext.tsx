@@ -1,7 +1,6 @@
 'use client';
 
 import type { AuthenticatedUser } from '@/types';
-import axios from 'axios';
 import {
   createContext,
   useCallback,
@@ -13,6 +12,8 @@ import {
 } from 'react';
 import { authService } from '@/services/auth.service';
 import { getAccessToken, setAuthTokens } from '@/lib/api-client';
+import { isInvalidSessionError } from '@/lib/api-errors';
+import { createUnavailableSessionState } from '@/lib/auth-session';
 
 export type SessionResolver = () => Promise<AuthenticatedUser | null>;
 
@@ -39,12 +40,9 @@ interface AuthProviderProps {
 const resolveStoredSession: SessionResolver = async () => {
   if (!getAccessToken()) {
     try {
-      await authService.refresh();
+      await authService.refresh({ suppressGlobalErrorAlert: true });
     } catch (error) {
-      if (
-        axios.isAxiosError(error) &&
-        [401, 403].includes(error.response?.status ?? 0)
-      ) {
+      if (isInvalidSessionError(error)) {
         setAuthTokens(null);
         return null;
       }
@@ -54,9 +52,11 @@ const resolveStoredSession: SessionResolver = async () => {
   }
 
   try {
-    return await authService.getCurrentUser();
+    return await authService.getCurrentUser({
+      suppressGlobalErrorAlert: true,
+    });
   } catch (error) {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
+    if (isInvalidSessionError(error)) {
       setAuthTokens(null);
       return null;
     }
@@ -96,14 +96,9 @@ export function AuthProvider({
           },
           (error: unknown) => {
             if (request === requestId.current) {
-              setState({
-                status: 'error',
-                user: null,
-                error:
-                  error instanceof Error
-                    ? error
-                    : new Error('Session check failed'),
-              });
+              setState((previousState) =>
+                createUnavailableSessionState(previousState.user, error),
+              );
             }
           },
         );
@@ -114,11 +109,11 @@ export function AuthProvider({
   const retrySessionCheck = useCallback(() => {
     const request = ++requestId.current;
 
-    setState({
+    setState((previousState) => ({
+      ...previousState,
       status: 'loading',
-      user: null,
       error: null,
-    });
+    }));
 
     checkSession(request);
   }, [checkSession]);

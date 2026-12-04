@@ -1,9 +1,16 @@
 'use client';
 
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import type { AlertOptions, AlertState } from '@/app/components/';
 import { AlertContext } from '@/context/AlertContext';
+import { API_ERROR_EVENT } from '@/lib/api-errors';
 
 interface AlertProviderProps {
   children: ReactNode;
@@ -30,6 +37,20 @@ export function AlertProvider({ children }: AlertProviderProps) {
   const closeAlert = useCallback(() => {
     setAlert(null);
   }, []);
+
+  useEffect(() => {
+    const handleApiError = (event: Event) => {
+      const detail = (event as CustomEvent<{ message?: unknown }>).detail;
+
+      if (typeof detail?.message === 'string') {
+        showAlert({ message: detail.message, severity: 'error' });
+      }
+    };
+
+    window.addEventListener(API_ERROR_EVENT, handleApiError);
+    return () => window.removeEventListener(API_ERROR_EVENT, handleApiError);
+  }, [showAlert]);
+
   const contextValue = useMemo(
     () => ({
       alert,

@@ -367,6 +367,29 @@ export default function EditProfilePage() {
           </CardContent>
         </Card>
 
+        {updateProfileMutation.isError && (
+          <Alert
+            severity="error"
+            action={
+              updateProfileMutation.variables ? (
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => {
+                    const variables = updateProfileMutation.variables;
+                    if (variables) updateProfileMutation.mutate(variables);
+                  }}
+                  disabled={updateProfileMutation.isPending}
+                >
+                  Retry
+                </Button>
+              ) : undefined
+            }
+          >
+            Unable to save your profile. Please try again.
+          </Alert>
+        )}
+
         <Stack
           direction={{ xs: 'column-reverse', sm: 'row' }}
           spacing={1.5}

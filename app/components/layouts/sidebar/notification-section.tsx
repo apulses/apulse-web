@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
   Badge,
   Box,
+  Button,
   CircularProgress,
   Divider,
   ListItemButton,
@@ -39,6 +40,7 @@ export function NotificationSection({
     data: notifications,
     isLoading: isLoadingNotifications,
     isError: hasNotificationsError,
+    refetch: refetchNotifications,
   } = useQuery({
     queryKey: ['notifications', 'latest'],
     queryFn: notificationService.getLatestNotifications,
@@ -49,6 +51,7 @@ export function NotificationSection({
     data: unreadCount,
     isLoading: isLoadingUnreadCount,
     isError: hasUnreadCountError,
+    refetch: refetchUnreadCount,
   } = useQuery({
     queryKey: ['notifications', 'unread-count'],
     queryFn: notificationService.getUnreadCount,
@@ -149,9 +152,18 @@ export function NotificationSection({
             </Typography>
           </Box>
         ) : hasNotificationsError ? (
-          <Typography role="alert" color="error" variant="body2" sx={{ p: 2 }}>
-            Unable to load notifications.
-          </Typography>
+          <Box role="alert" sx={{ p: 2 }}>
+            <Typography color="error" variant="body2" sx={{ mb: 1 }}>
+              Unable to load notifications.
+            </Typography>
+            <Button
+              size="small"
+              onClick={() => void refetchNotifications()}
+              disabled={isLoadingNotifications}
+            >
+              Retry
+            </Button>
+          </Box>
         ) : notifications?.data.length ? (
           notifications.data.map((notification) => (
             <MenuItem
@@ -180,14 +192,22 @@ export function NotificationSection({
         )}
 
         {hasUnreadCountError && (
-          <Typography
-            role="alert"
-            color="error"
-            variant="caption"
-            sx={{ px: 2 }}
-          >
-            Unable to load unread count.
-          </Typography>
+          <Box role="alert" sx={{ px: 2, py: 1 }}>
+            <Typography
+              color="error"
+              variant="caption"
+              sx={{ display: 'block' }}
+            >
+              Unable to load unread count.
+            </Typography>
+            <Button
+              size="small"
+              onClick={() => void refetchUnreadCount()}
+              disabled={isLoadingUnreadCount}
+            >
+              Retry unread count
+            </Button>
+          </Box>
         )}
         {isLoadingUnreadCount && (
           <Typography variant="caption" color="text.secondary" sx={{ px: 2 }}>
