@@ -29,6 +29,7 @@ import type { RegisterPayload } from '@/types/auth.type';
 import { useAuth } from '@/context/AuthContext';
 import { useAlert } from '@/app/hooks/useAlert';
 import { setAuthTokens } from '@/lib/api-client';
+import { getApiErrorMessage } from '@/lib/api-errors';
 
 import { registerSchema } from './register.schema';
 import { componentStyles } from '@/app/styles/components';
@@ -51,6 +52,10 @@ function buildRegisterPayload(values: RegisterFormValues): RegisterPayload {
 
 function getRegistrationErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
+    if (!error.response || error.response.status >= 500) {
+      return getApiErrorMessage(error);
+    }
+
     const message = error.response?.data?.message;
 
     if (Array.isArray(message)) {

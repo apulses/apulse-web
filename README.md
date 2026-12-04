@@ -51,22 +51,22 @@ a URL directly or refreshes the browser.
 
 ### Components
 
-| Component / file          | Responsibility                                                                                  |
-| ------------------------- | ----------------------------------------------------------------------------------------------- |
-| `app/providers.tsx`       | Wraps the application in shared providers.                                                      |
-| `app/theme.ts`            | Creates the shared MUI theme for the active light/dark mode.                                    |
-| `app/theme-provider.tsx`  | Syncs MUI with the root `data-theme` attribute and system color preference.                     |
-| `lib/query-client.ts`     | Configures the single application-wide TanStack Query client and defaults.                      |
-| `lib/api-client.ts`       | Provides a shared API request object with optional bearer-token injection.                      |
-| `router/ClientRouter.tsx` | Loads React Router on the client, where `BrowserRouter` can access the browser URL.             |
-| `router/AppRouter.tsx`    | Configures public and protected routes, loading UI, and auth guards.                            |
-| `context/AuthContext.tsx` | Provides centralized auth status, user state, and sign-in/sign-out actions through `useAuth()`. |
+| Component / file                   | Responsibility                                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `app/providers/providers.tsx`      | Wraps the application in shared providers.                                                      |
+| `app/theme.ts`                     | Creates the shared MUI theme for the active light/dark mode.                                    |
+| `app/providers/theme-provider.tsx` | Syncs MUI with the root `data-theme` attribute and system color preference.                     |
+| `lib/query-client.ts`              | Configures the single application-wide TanStack Query client and defaults.                      |
+| `lib/api-client.ts`                | Provides a shared API request object with optional bearer-token injection.                      |
+| `router/ClientRouter.tsx`          | Loads React Router on the client, where `BrowserRouter` can access the browser URL.             |
+| `router/AppRouter.tsx`             | Configures public and protected routes, loading UI, and auth guards.                            |
+| `context/AuthContext.tsx`          | Provides centralized auth status, user state, and sign-in/sign-out actions through `useAuth()`. |
 
 Pages and components are documented separately so Next.js URL entry points are
 easy to distinguish from the React Router components that render those routes.
 
 The root layout installs MUI's Next.js app-router cache provider to collect
-styles during rendering. `app/providers.tsx` makes the MUI theme, TanStack Query
+styles during rendering. `app/providers/providers.tsx` makes the MUI theme, TanStack Query
 client, and auth context available across both Next.js pages and React Router
 routes. To explicitly switch color modes, set `data-theme="light"` or
 `data-theme="dark"` on the document root; when unset, the OS color preference

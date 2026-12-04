@@ -1,4 +1,4 @@
-import { LoadingState } from '@/app/components';
+import { AuthUnavailableState, LoadingState } from '@/app/components';
 import { useAuth } from '@/context/AuthContext';
 import { RoleCode } from '@/types';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
@@ -22,14 +22,18 @@ interface RoleGuardProps {
 }
 
 export function RoleGuard({ allowedRoles }: RoleGuardProps) {
-  const { user, status } = useAuth();
+  const { user, status, retrySessionCheck } = useAuth();
   const location = useLocation();
 
   if (status === 'loading') {
     return <LoadingState />;
   }
 
-  if (status !== 'authenticated' || !user) {
+  if (status === 'error') {
+    return <AuthUnavailableState onRetry={retrySessionCheck} />;
+  }
+
+  if (status === 'unauthenticated' || !user) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 

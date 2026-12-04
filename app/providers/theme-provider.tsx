@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { ThemeProvider } from '@mui/material/styles';
-import { createAppTheme, THEME_STORAGE_KEY } from './theme';
+import { createAppTheme, THEME_STORAGE_KEY } from '../theme';
 
 type ThemeMode = 'light' | 'dark';
 

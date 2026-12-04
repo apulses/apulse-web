@@ -21,6 +21,7 @@ import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 
 import { setAuthTokens } from '@/lib/api-client';
+import { getApiErrorMessage } from '@/lib/api-errors';
 import { authService } from '@/services/auth.service';
 import { queryClient } from '@/lib/query-client';
 import type { LoginPayload } from '@/types/auth.type';
@@ -41,7 +42,7 @@ type LoginFormValues = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
-  const { signIn } = useAuth();
+  const { retrySessionCheck } = useAuth();
   const { showAlert } = useAlert();
   const navigate = useNavigate();
   const location = useLocation();
@@ -63,22 +64,12 @@ export default function LoginPage() {
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (payload: LoginPayload) => {
-      const tokens = await authService.login(payload);
+    mutationFn: (payload: LoginPayload) => authService.login(payload),
 
+    onSuccess: (tokens) => {
       setAuthTokens(tokens);
-
-      try {
-        return await authService.getCurrentUser();
-      } catch (error) {
-        setAuthTokens(null);
-        throw error;
-      }
-    },
-
-    onSuccess: (user) => {
       queryClient.clear();
-      signIn(user);
+      retrySessionCheck();
 
       navigate(destination, { replace: true });
     },
@@ -206,6 +197,10 @@ export default function LoginPage() {
 
 function getLoginErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
+    if (!error.response || error.response.status >= 500) {
+      return getApiErrorMessage(error);
+    }
+
     const message = error.response?.data?.message;
 
     if (Array.isArray(message)) {

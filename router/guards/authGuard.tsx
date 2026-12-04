@@ -1,4 +1,4 @@
-import { LoadingState } from '@/app/components';
+import { AuthUnavailableState, LoadingState } from '@/app/components';
 import { useAuth } from '@/context/AuthContext';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ROUTE_PATHS } from '../route-paths';
@@ -10,7 +10,7 @@ import { ROUTE_PATHS } from '../route-paths';
 // (pathname + search + hash) so they can be sent back after sign-in.
 // ---------------------------------------------------------------------------
 export function AuthGuard() {
-  const { status, error, retrySessionCheck } = useAuth();
+  const { status, retrySessionCheck } = useAuth();
   const location = useLocation();
 
   if (status === 'loading') {
@@ -18,14 +18,7 @@ export function AuthGuard() {
   }
 
   if (status === 'error') {
-    return (
-      <main role="alert">
-        <p>Unable to check your sign-in status: {error?.message}</p>
-        <button type="button" onClick={retrySessionCheck}>
-          Retry
-        </button>
-      </main>
-    );
+    return <AuthUnavailableState onRetry={retrySessionCheck} />;
   }
 
   if (status === 'unauthenticated') {

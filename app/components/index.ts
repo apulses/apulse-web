@@ -1,4 +1,5 @@
 export * from './ui/loadingState';
+export * from './ui/auth-unavailable-state';
 export * from './layouts/navbar/navbar';
 export * from './layouts/sidebar/sidebar.types';
 export * from './layouts/sidebar/sidebar.constants';
