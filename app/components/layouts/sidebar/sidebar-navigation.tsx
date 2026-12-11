@@ -10,6 +10,7 @@ import {
 
 import {
   DashboardOutlined,
+  CategoryOutlined,
   PeopleOutlined,
   Inventory2Outlined,
   ShoppingCartOutlined,
@@ -18,9 +19,13 @@ import {
 
 import { useLocation, useNavigate } from 'react-router-dom';
 import { componentStyles } from '@/app/styles/components';
+import { useAuth } from '@/context/AuthContext';
+import { RoleCode } from '@/types';
+import { ROUTE_PATHS } from '@/router/route-paths';
 
 const iconMap = {
   dashboard: DashboardOutlined,
+  category: CategoryOutlined,
   users: PeopleOutlined,
   package: Inventory2Outlined,
   'shopping-cart': ShoppingCartOutlined,
@@ -33,7 +38,7 @@ interface SidebarNavigationProps {
 }
 
 type SidebarIcon =
-  'dashboard' | 'users' | 'package' | 'shopping-cart' | 'chart';
+  'dashboard' | 'category' | 'users' | 'package' | 'shopping-cart' | 'chart';
 
 interface SidebarNavigationItem {
   label: string;
@@ -41,8 +46,16 @@ interface SidebarNavigationItem {
   icon: SidebarIcon;
 }
 
-export const sidebarNavigation: SidebarNavigationItem[] = [
+const testNavigation: SidebarNavigationItem[] = [
   { label: 'test', path: '/test', icon: 'dashboard' },
+];
+
+const adminNavigations: SidebarNavigationItem[] = [
+  {
+    label: 'Categories',
+    path: ROUTE_PATHS.admin.category.root,
+    icon: 'category',
+  },
 ];
 
 export function SidebarNavigation({
@@ -51,10 +64,15 @@ export function SidebarNavigation({
 }: SidebarNavigationProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { user } = useAuth();
+  const isAdmin =
+    user?.roleCode === RoleCode.ADMIN ||
+    user?.roleCode === RoleCode.SUPER_ADMIN;
+  const navigation = isAdmin ? adminNavigations : testNavigation;
 
   return (
     <List sx={{ px: 1, py: 2 }}>
-      {sidebarNavigation.map((item) => {
+      {navigation.map((item) => {
         const Icon = iconMap[item.icon as keyof typeof iconMap];
         const active = pathname === item.path;
 

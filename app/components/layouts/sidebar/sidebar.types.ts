@@ -1,16 +1,3 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-
-export interface SidebarNavItem {
-  label: string;
-  path: string;
-  icon: SvgIconComponent;
-}
-
-export interface SidebarNavGroup {
-  label: string;
-  items: SidebarNavItem[];
-}
-
 export interface Workspace {
   id: string;
   name: string;
