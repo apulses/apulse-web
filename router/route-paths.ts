@@ -18,6 +18,9 @@ const AUTH_ROUTES = {
 
 const ADMIN_ROUTES = {
   root: '/admin',
+  category: {
+    root: '/admin/category',
+  },
 };
 
 export const ROUTE_PATHS = {
