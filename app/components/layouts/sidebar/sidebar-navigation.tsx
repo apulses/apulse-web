@@ -26,6 +26,7 @@ import { ROUTE_PATHS } from '@/router/route-paths';
 const iconMap = {
   dashboard: DashboardOutlined,
   category: CategoryOutlined,
+  products: Inventory2Outlined,
   users: PeopleOutlined,
   package: Inventory2Outlined,
   'shopping-cart': ShoppingCartOutlined,
@@ -38,7 +39,13 @@ interface SidebarNavigationProps {
 }
 
 type SidebarIcon =
-  'dashboard' | 'category' | 'users' | 'package' | 'shopping-cart' | 'chart';
+  | 'dashboard'
+  | 'category'
+  | 'products'
+  | 'users'
+  | 'package'
+  | 'shopping-cart'
+  | 'chart';
 
 interface SidebarNavigationItem {
   label: string;
@@ -55,6 +62,11 @@ const adminNavigations: SidebarNavigationItem[] = [
     label: 'Categories',
     path: ROUTE_PATHS.admin.category.root,
     icon: 'category',
+  },
+  {
+    label: 'Products',
+    path: ROUTE_PATHS.admin.product.root,
+    icon: 'products',
   },
 ];
 

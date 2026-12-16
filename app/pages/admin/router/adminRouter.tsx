@@ -4,6 +4,7 @@ import { RoleGuard } from '@/router/guards/';
 import { Admin } from '../admin';
 import { ROUTE_PATHS } from '@/router/route-paths';
 import Categories from '../category/category';
+import Products from '../product/products';
 
 export function AdminRoutes() {
   return (
@@ -17,6 +18,7 @@ export function AdminRoutes() {
         path={ROUTE_PATHS.admin.category.root}
         element={<Categories />}
       ></Route>
+      <Route path={ROUTE_PATHS.admin.product.root} element={<Products />} />
     </Route>
   );
 }
