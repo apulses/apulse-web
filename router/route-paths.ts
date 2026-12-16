@@ -21,6 +21,9 @@ const ADMIN_ROUTES = {
   category: {
     root: '/admin/category',
   },
+  product: {
+    root: '/admin/products',
+  },
 };
 
 export const ROUTE_PATHS = {

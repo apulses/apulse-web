@@ -9,6 +9,8 @@ interface ImageCropInputProps {
   imageUrl: string;
   disabled?: boolean;
   aspectRatio?: number;
+  filename?: string;
+  title?: string;
   onChange: (file: File | null, previewUrl: string) => void;
 }
 
@@ -16,6 +18,8 @@ export function ImageCropInput({
   imageUrl,
   disabled = true,
   aspectRatio = 4 / 3,
+  filename = 'category-image',
+  title = 'Crop Category Image',
   onChange,
 }: ImageCropInputProps) {
   const [value, setValue] = useState<CroppedImage | null>(() =>
@@ -35,7 +39,7 @@ export function ImageCropInput({
       aspect={aspectRatio}
       defaultAspect={aspectRatio}
       showAspectToolbar={false}
-      filename="category-image"
+      filename={filename}
       imageType="image/png"
       qulity={0.92}
       disabled={disabled}
@@ -57,7 +61,7 @@ export function ImageCropInput({
           background: 'transparent',
         },
       }}
-      title="Crop Category Image"
+      title={title}
     />
   );
 }

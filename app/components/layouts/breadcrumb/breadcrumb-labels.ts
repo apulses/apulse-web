@@ -2,6 +2,8 @@ import { ROUTE_PATHS } from '@/router/route-paths';
 
 const ADMIN_BREADCRUM_LABELS: Record<string, string> = {
   [ROUTE_PATHS.admin.root]: 'Admin',
+  [ROUTE_PATHS.admin.category.root]: 'Categories',
+  [ROUTE_PATHS.admin.product.root]: 'Products',
 };
 
 export const BREADCRUMB_LABELS: Record<string, string> = {

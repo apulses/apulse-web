@@ -129,6 +129,10 @@ export function setAuthTokens(
 
 // Automatically inject token into requests
 apiClient.interceptors.request.use((config) => {
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+    config.headers.delete('Content-Type');
+  }
+
   const token = getAccessToken();
   if (token && !config.url?.includes('/auth/refresh')) {
     config.headers.Authorization = `Bearer ${token}`;
